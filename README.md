@@ -19,12 +19,18 @@ pip install -r requirements.txt
 
 ## Quick test
 Example images are provided in the examples/xishan and nm/ folder (four images: Xishan‑1.jpg, Xishan‑2.jpg, Namibia‑1.png, Namibia‑2.png). To test the software:
-1.Launch Jupyter Notebook:
+
+1. Launch Jupyter Notebook:
+```bash
 jupyter notebook
-2.Open ZirconMorph.ipynb.
-3.In the first cell, modify the input_path variable to point to the example folder, e.g.:
+```
+
+2. Open ZirconMorph.ipynb.
+3. In the first cell, modify the input_path variable to point to the example folder, e.g.:
+```python
 input_path = r"examples/xishan and nm"   # change to your actual path
-4.Run all cells (Cell → Run All).
+```
+4. Run all cells (Cell → Run All).
 The software will process all images in that folder and save results in the batch_results/ folder.
 Alternatively, you can use the notebook in single‑image mode by setting input_path to a specific image file.
 
@@ -68,21 +74,8 @@ This project is licensed under the MIT License – see the LICENSE file for deta
 ## Citation
 If you use ZirconMorph in your research, please cite the corresponding paper (details will be added after publication).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+## Note: 
+The folder name contains spaces; if you encounter issues, rename the folder without spaces and update the path accordingly.
 
 
 
