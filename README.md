@@ -108,5 +108,10 @@ Released under the MIT License — see [LICENSE](LICENSE).
 
 ## Citation
 
-If you use ZirconMorph in your research, please cite the paper above. A DOI for
-this code release will be added once the manuscript is accepted.
+## Citation
+
+If you use ZirconMorph in your research, please cite the paper above and the
+archived code release:
+
+Wang, F.-X., Wang, M., Qiu, L., Yan, D.-P., Qiu, J.-T. (2025). ZirconMorph (v1.0).
+Zenodo. https://doi.org/10.5281/zenodo.24939769
