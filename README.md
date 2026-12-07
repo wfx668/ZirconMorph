@@ -1,5 +1,8 @@
 # ZirconMorph
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24939769.svg)](https://doi.org/10.5281/zenodo.24939769)
+
+
 **ZirconMorph** is an open-source Python tool for fully automated morphological
 analysis of non-clustered zircon grains from transmitted-light images. It combines
 multi-cue binarisation, marker-controlled watershed segmentation and tiled
