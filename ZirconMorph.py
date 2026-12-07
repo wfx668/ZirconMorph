@@ -30,7 +30,7 @@ warnings.filterwarnings('ignore', category=RuntimeWarning)
 plt.rcParams['axes.unicode_minus'] = False
 
 # ==================== edit these two paths ====================
-INPUT_PATH = "examples/xishan_nm"
+INPUT_PATH = "examples/xishan and nm"
 OUTPUT_ROOT = "results"
 # ==============================================================
 
@@ -41,6 +41,7 @@ IMAGE_EXTS = ('.jpg', '.jpeg', '.png', '.bmp', '.tif', '.tiff')
 
 class ZirconAnalyzer:
     def __init__(self):
+        """Store the processing parameters; see the README for their meaning and defaults."""
         self.min_area = 50
         self.max_aspect_ratio = 6.0
         self.min_circularity = 0.25
@@ -57,6 +58,7 @@ class ZirconAnalyzer:
 
     # ------------------------------------------------------------------ utils
     def calculate_circularity(self, area, perimeter):
+        """Return 4*pi*area/perimeter^2 (1.0 for a perfect circle)."""
         if perimeter > 0:
             return (4 * np.pi * area) / (perimeter ** 2)
         return 0
@@ -113,6 +115,8 @@ class ZirconAnalyzer:
         return markers
 
     def process_block(self, block, start_x=0):
+        """Segment one image block, measure every watershed marker and return
+                (features, contours-in-image-coordinates, markers)."""
         markers = self.optimized_edgefill_segmentation(block)
         block_features, block_contours = [], []
         for marker_id in np.unique(markers):
@@ -172,6 +176,8 @@ class ZirconAnalyzer:
         return block_features, block_contours, markers
 
     def remove_duplicates(self, features, contours):
+        """Drop grains detected twice in the overlap of neighbouring blocks:
+                keep the largest candidate within ``position_tolerance`` pixels."""
         unique_features, unique_contours = [], []
         processed = set()
         order = sorted(range(len(features)), key=lambda i: features[i]['area'], reverse=True)
@@ -307,6 +313,7 @@ class ZirconAnalyzer:
         return output_path
 
     def plot_statistics(self, df, base_name, output_dir):
+        """Write the four-panel histogram and the area-circularity scatter."""
         if df.empty:
             return
         os.makedirs(output_dir, exist_ok=True)
@@ -361,6 +368,9 @@ class ZirconAnalyzer:
     # ---------------------------------------------------------------- analysis
     def analyze_zircon(self, image_path, output_dir="zircon_results",
                        make_stats=True, make_csv=True):
+        """Run the full pipeline for one image and write CSV, overlay and plots.
+        
+                Returns (contours, dataframe). All files are written under ``output_dir``."""
         if not os.path.exists(image_path):
             raise FileNotFoundError(f"Cannot read image: {image_path}")
         print(f"Analyzing image: {image_path}")
@@ -420,6 +430,7 @@ class ZirconAnalyzer:
 
     # ----------------------------------------------------------------- batch
     def batch_analyze(self, input_folder, output_root="batch_results", extensions=IMAGE_EXTS):
+        """Process every image in ``input_folder`` into its own subfolder."""
         if not os.path.isdir(input_folder):
             raise NotADirectoryError(f"Input folder does not exist: {input_folder}")
         files = []
@@ -442,6 +453,7 @@ class ZirconAnalyzer:
 
 
 def collect_images(path):
+    """Return the image files under a path (single file or folder)."""
     if os.path.isfile(path):
         return [path]
     files = []
@@ -452,6 +464,7 @@ def collect_images(path):
 
 
 def run_threshold_sweep(analyzer, input_path, out_root, deltas):
+    """Re-run the analysis for several Otsu offsets and summarise the medians."""
     os.makedirs(out_root, exist_ok=True)
     images = collect_images(input_path)
     if not images:
