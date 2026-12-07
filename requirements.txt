@@ -1,5 +1,10 @@
+# Pinned to the versions used for the published analysis.
+# opencv-python 5.0.0.93 provides cv2 5.0.0; changing it may alter grain counts.
 numpy==2.3.5
 opencv-python==5.0.0.93
 matplotlib==3.10.6
 pandas==2.3.3
-scipy / seaborn / tqdm / scikit-image
+scipy
+seaborn
+tqdm
+scikit-image
